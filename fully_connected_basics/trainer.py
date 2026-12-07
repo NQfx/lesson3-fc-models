@@ -34,14 +34,13 @@ def run_epoch(model, data_loader, criterion, optimizer=None, device='cpu', is_te
     
     return total_loss / len(data_loader), correct / total
 
-
-def train_model(model, train_loader, test_loader, epochs=10, lr=0.001, device='cpu'):
+def train_model(model, train_loader, test_loader, epochs=10, lr=0.001, device='cpu', weight_decay=0.0):
     criterion = nn.CrossEntropyLoss()
-    optimizer = optim.Adam(model.parameters(), lr=lr)
-    
+    optimizer = optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+
     train_losses, train_accs = [], []
     test_losses, test_accs = [], []
-    
+
     for epoch in range(epochs):
         train_loss, train_acc = run_epoch(model, train_loader, criterion, optimizer, device, is_test=False)
         test_loss, test_acc = run_epoch(model, test_loader, criterion, None, device, is_test=True)
